@@ -1,0 +1,41 @@
+---
+import Icon from "@/components/Icon.astro";
+import { contact } from "@/data/portfolio";
+
+interface Props {
+	variant?: "hero" | "buttons" | "footer";
+}
+
+const { variant = "buttons" } = Astro.props;
+
+const containerClass = {
+	hero: "flex items-center gap-0.5",
+	buttons: "flex flex-wrap items-center justify-center gap-3",
+	footer: "flex flex-wrap items-center justify-center gap-x-5 gap-y-2",
+}[variant];
+
+const linkClass = {
+	hero: "grid size-8 place-items-center rounded-lg text-base-content/70 transition hover:bg-base-200/70 hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+	buttons:
+		"btn btn-outline border-btn text-base-content hover:border-primary hover:bg-base-200",
+	footer: "transition hover:text-highlight",
+}[variant];
+
+const showLabel = variant !== "hero";
+---
+
+<div class={containerClass}>
+	{contact.socials.map((social) => (
+		<a
+			href={social.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			class={linkClass}
+			aria-label={showLabel ? undefined : social.label}
+			title={showLabel ? undefined : social.label}
+		>
+			{variant !== "footer" && <Icon name={social.icon} class="size-4" />}
+			{showLabel && <span>{social.label}</span>}
+		</a>
+	))}
+</div>

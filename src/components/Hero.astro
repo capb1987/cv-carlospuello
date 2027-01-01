@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/Icon.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
+import StackIcons from "@/components/react/StackIcons";
+import heroPortrait from "@/assets/img/screen.png";
+import { contact, skills } from "@/data/portfolio";
+---
+
+<section
+  id="inicio"
+  class="relative overflow-hidden pb-24 pt-16 sm:pt-20 lg:pt-5"
+>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-hero"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-60 mask-[radial-gradient(ellipse_at_50%_20%,black,transparent_75%)]"></div>
+
+  <div class="shell grid items-center gap-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-16">
+    <div data-reveal="fadeInLeft">
+      <span class="badge badge-lg h-auto gap-2 rounded-full border-base-300 bg-base-200/60 px-3.5 py-1.5 text-xs font-medium text-base-content/70">
+        <span class="relative flex size-2">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-success"></span>
+        </span>
+        <Icon name="pin" class="size-3.5 text-base-content/70" />
+        Barranquilla, CO · Disponible para proyectos
+      </span>
+
+      <p class="eyebrow mt-8">Hola, soy Carlos Andrés Puello Bolaño</p>
+
+      <h1 class="mt-4 font-display text-[2.75rem] font-extrabold leading-[1.04] tracking-tight text-base-content sm:text-6xl lg:text-7xl">
+        Frontend &amp;
+        <br />
+        Especialista en
+        <br />
+        <span class="text-gradient">
+          Ingeniería de
+          <br />
+          Software
+        </span>
+      </h1>
+
+      <p class="mt-7 max-w-xl text-base leading-relaxed text-base-content/60 sm:text-lg">
+        Construyo ecosistemas web ultrarrápidos, accesibles y orientados a
+        resultados medibles para empresas y MiPyMEs. Rendimiento sin
+        penalización de bundle ni fricción técnica.
+      </p>
+
+      <div class="mt-9 flex flex-col sm:flex-row flex-wrap items-center gap-3">
+        <a href="#proyectos" class="btn btn-primary shadow-brand">
+          Ver Proyectos Clave
+          <Icon name="arrowRight" class="size-4" />
+        </a>
+        <a
+          href={`mailto:${contact.email}`}
+          class="btn btn-outline border-btn text-base-content hover:border-primary hover:bg-base-200"
+        >
+          <Icon name="message" class="size-4" />
+          Iniciar Conversación
+        </a>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-2 text-xs text-base-content/70">
+        <span>También en</span>
+        <SocialLinks variant="hero" />
+      </div>
+
+      <div class="mt-14 border-t border-base-300 pt-6 dark:border-t-white">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-base-content/60">
+          Stack Tecnológico
+        </p>
+        <StackIcons skills={skills} />
+      </div>
+    </div>
+
+    <div
+      class="relative mx-auto w-full max-w-md lg:mr-0"
+      data-reveal="fadeInRight"
+      data-reveal-delay="150"
+    >
+      <div class="absolute -inset-5 -z-10 rounded-[2.5rem] bg-primary/10 blur-3xl"></div>
+      <div class="card relative aspect-4/5 overflow-hidden rounded-3xl border border-white/10 bg-ink-850">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_35%_18%,rgba(59,130,246,0.35),transparent_58%),linear-gradient(165deg,#0d1729_0%,#081227_55%,#04060d_100%)]"></div>
+        <div class="absolute inset-0 bg-grid opacity-40 mask-[radial-gradient(ellipse_at_50%_40%,black,transparent_72%)]"></div>
+        <Image
+          src={heroPortrait}
+          alt="Carlos Andrés Puello Bolaño"
+          class="absolute inset-0 size-full object-cover object-center"
+          widths={[480, 768, 896]}
+          sizes="(min-width: 1024px) 28rem, 100vw"
+          format="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+
+        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-linear-to-t from-ink-950 via-ink-950/50 to-transparent"></div>
+
+        <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
+          <div class="rounded-xl border border-white/10 bg-ink-900/85 px-4 py-3 backdrop-blur">
+            <p class="font-display text-sm font-bold text-white">
+              Carlos Puello
+            </p>
+            <p class="mt-0.5 text-xs text-slate-400">
+              Barranquilla, Atlántico, CO
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

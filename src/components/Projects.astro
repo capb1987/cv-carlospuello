@@ -1,0 +1,86 @@
+---
+import Icon from "@/components/Icon.astro";
+import { contact } from "@/data/portfolio";
+import { getCollection } from "astro:content";
+const tones = {
+  emerald: "badge-success",
+  blue: "badge-primary",
+  sky: "badge-info",
+} as const;
+
+const proyectos = await getCollection("proyectos");
+---
+
+<section id="proyectos" class="border-t border-base-300/60 py-24 sm:py-28">
+  <div class="shell">
+    <div
+      class="flex flex-wrap items-end justify-between gap-6"
+      data-reveal="fadeInUp"
+    >
+      <div>
+        <p class="eyebrow">Casos Seleccionados</p>
+        <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-base-content sm:text-5xl">
+          Proyectos
+          <br />
+          Destacados
+        </h2>
+      </div>
+      <a
+        href={contact.githubUrl}
+        target="_blank"
+        rel="noreferrer"
+        class="link link-hover inline-flex items-center gap-2 text-sm font-semibold text-highlight"
+      >
+        Explorar más en GitHub
+        <Icon name="arrowRight" class="size-4" />
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {proyectos.map((project, index) => (
+        <article
+          class="card group border border-base-300 bg-base-200/50 transition hover:-translate-y-1 hover:border-primary/40 hover:bg-base-200"
+          data-reveal="fadeInUp"
+          data-reveal-delay={String(index * 80)}
+        >
+          <div class="card-body gap-0 p-6">
+            <div class="flex items-start justify-between gap-4">
+              <span
+                class={`badge badge-soft badge-sm h-auto py-1 text-[10px] font-semibold uppercase tracking-[0.12em] badge-primary `}
+              >
+                {project.data.badge}
+              </span>
+              <a
+                href={project.data.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ver ${project.data.title}`}
+                class="btn btn-ghost btn-square btn-sm border border-btn text-base-content/70 hover:text-highlight"
+              >
+                <Icon name="arrowUpRight" class="size-4" />
+              </a>
+            </div>
+
+            <h3 class="mt-5 font-display text-xl font-bold leading-snug text-base-content">
+              {project.data.title}
+            </h3>
+            <p class="mt-2 max-h-5 text-sm font-medium text-highlight">
+              {project.data.subtitle}
+            </p>
+            <p class="mt-4 flex-1 text-sm text-base-content/60 line-clamp-4">
+              {project.body}
+            </p>
+
+            <ul class="mt-6 flex flex-wrap gap-2 border-t border-base-300/60 pt-5">
+              {project.data.tags.map((tag) => (
+                <li class="badge badge-ghost badge-sm h-auto border-base-300 bg-base-300/30 px-2.5 py-1 text-[11px] font-medium text-base-content/60">
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

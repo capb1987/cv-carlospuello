@@ -1,0 +1,127 @@
+---
+import Icon from "@/components/Icon.astro";
+import { aboutCards, contact } from "@/data/portfolio";
+
+const contactRows = [
+  {
+    icon: "pin",
+    label: "Ubicación",
+    value: contact.location,
+    href: "https://www.google.com/maps/place/Barranquilla,+Atl%C3%A1ntico/@10.984584,-74.9003771,12z/data=!3m1!4b1!4m6!3m5!1s0x8ef42d44d12ae605:0x2633844581b917b2!8m2!3d11.0041072!4d-74.8069813!16zL20vMDJiODRi?hl=es&entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D",
+  },
+  {
+    icon: "mail",
+    label: "Correo Profesional",
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  {
+    icon: "github",
+    label: "GitHub / Redes",
+    value: contact.githubHandle,
+    href: contact.githubUrl,
+  },
+  {
+    icon: "globe",
+    label: "Idiomas",
+    value: contact.languages,
+    href: null,
+  },
+];
+---
+
+<section
+  id="sobre-mi"
+  class="border-t border-base-300/60 bg-base-100 py-24 sm:py-28"
+>
+  <div class="shell grid gap-14 lg:grid-cols-[1fr_400px] lg:gap-16">
+    <div>
+      <div data-reveal="fadeInUp">
+        <p class="eyebrow">Sobre mí</p>
+        <h2 class="mt-4 font-display text-4xl font-extrabold tracking-tight text-base-content sm:text-5xl">
+          Soluciones que Generan Impacto
+        </h2>
+
+        <div class="mt-7 max-w-2xl space-y-5 text-base leading-relaxed text-base-content/60">
+          <p>
+            Ingeniero de Sistemas y Especialista en Software (Comfenalco /
+            Uninorte) radicado en Barranquilla. Fundador de{" "}
+            <span class="font-semibold text-highlight">CAPB CODE</span>,
+            enfocado en diseñar y desplegar productos digitales limpios, libres
+            de sobrecarga (zero-bloat) y optimizados para métricas de negocio
+            reales.
+          </p>
+          <p>
+            Especializado en la modernización de arquitecturas monolíticas
+            lentas hacia soluciones modernas basadas en componentes,
+            microservicios serverless y entrega continua ultrarrápida.
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-2">
+        {aboutCards.map((card, index) => (
+          <article
+            class="card border border-base-300 bg-base-200/50 transition hover:border-primary/40 hover:bg-base-200"
+            data-reveal="fadeInUp"
+            data-reveal-delay={String(index * 80)}
+          >
+            <div class="card-body flex-row items-start gap-3 p-5">
+              <span class="grid size-9 shrink-0 place-items-center rounded-lg border border-brand-400/20 bg-brand-500/10 text-highlight">
+                <Icon name={card.icon} class="size-4" />
+              </span>
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-base-content/60">
+                  {card.label}
+                </p>
+                <h3 class="mt-1 font-display text-sm font-bold text-base-content">
+                  {card.title}
+                </h3>
+                <p class="mt-1 text-xs text-base-content/60">{card.detail}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <aside
+      class="card h-fit border border-base-300 bg-base-200/40"
+      data-reveal="fadeInUp"
+      data-reveal-delay="120"
+    >
+      <div class="card-body gap-0 p-7 sm:p-8">
+        <p class="eyebrow">Detalles de Contacto</p>
+
+        <ul class="mt-6 space-y-5">
+          {contactRows.map((row) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-base-300 bg-base-300/40 text-highlight">
+                <Icon name={row.icon} class="size-4" />
+              </span>
+              <div class="min-w-0">
+                <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-base-content/60">
+                  {row.label}
+                </p>
+                {row.href ? (
+                  <a
+                    href={row.href}
+                    target={row.href.startsWith("http") ? "_blank" : undefined}
+                    rel={row.href.startsWith("http") ? "noreferrer" : undefined}
+                    class="mt-0.5 block wrap-break-word text-sm font-medium text-base-content transition hover:text-highlight"
+                  >
+                    {row.value}
+                  </a>
+                ) : (
+                  <p class="mt-0.5 text-sm font-medium text-base-content">
+                    {row.value}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

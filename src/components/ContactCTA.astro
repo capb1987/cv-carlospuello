@@ -1,0 +1,47 @@
+---
+import Icon from "@/components/Icon.astro";
+import SocialLinks from "@/components/SocialLinks.astro";
+import { contact } from "@/data/portfolio";
+import Footer from "@/components/Footer.astro";
+---
+
+<section
+  id="contacto"
+  class="relative overflow-hidden border-t border-base-300/60 py-24 sm:py-32"
+>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-cta"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-grid opacity-40 mask-[radial-gradient(ellipse_at_50%_40%,black,transparent_70%)]"></div>
+
+  <div class="shell text-center" data-reveal="fadeInUp">
+    <p class="eyebrow">Trabajamos Juntos</p>
+    <h2 class="mx-auto mt-5 max-w-4xl font-display text-4xl font-extrabold tracking-tight text-base-content sm:text-6xl">
+      ¿Listo para elevar tu
+      <br class="hidden sm:block" /> producto digital?
+    </h2>
+    <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-base-content/60 sm:text-lg">
+      Construyamos una solución sólida, rápida y orientada a métricas para tu
+      negocio.
+    </p>
+
+    <div class="mt-10">
+      <a
+        href={`mailto:${contact.email}`}
+        class="btn btn-primary shadow-brand"
+      >
+        <Icon name="message" class="size-4" />
+        Iniciar Conversación
+      </a>
+    </div>
+
+    <div class="mt-7">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-base-content/70">
+        También por redes
+      </p>
+      <div class="mt-4">
+        <SocialLinks variant="buttons" />
+      </div>
+    </div>
+  </div>
+
+  <Footer />
+</section>

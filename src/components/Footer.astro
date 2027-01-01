@@ -1,0 +1,14 @@
+---
+import SocialLinks from "@/components/SocialLinks.astro";
+import { contact } from "@/data/portfolio";
+---
+
+<footer class="footer sm:footer-horizontal shell mt-20 items-center justify-between gap-6 border-t border-base-300/60 pt-8 text-xs text-base-content/60">
+  <p>© 2026 Carlos Andrés Puello Bolaño · CAPB CODE</p>
+  <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+    <a href={`mailto:${contact.email}`} class="transition hover:text-highlight">
+      {contact.email}
+    </a>
+    <SocialLinks variant="footer" />
+  </div>
+</footer>

@@ -1,0 +1,113 @@
+---
+import "../styles/global.css";
+import "animate.css/animate.min.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Carlos Puello · Frontend & Ingeniería de Software",
+  description = "Portafolio de Carlos Andrés Puello Bolaño, Frontend & Especialista en Ingeniería de Software en Barranquilla, Colombia. Arquitecturas web ultrarrápidas, accesibles y orientadas a resultados.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" data-theme="capb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#04060d" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        let stored = null;
+        try {
+          stored = localStorage.getItem("capb-theme");
+        } catch {
+          stored = null;
+        }
+        const systemLight = window.matchMedia(
+          "(prefers-color-scheme: light)",
+        ).matches;
+        const theme =
+          stored === "capb-light" || stored === "capb"
+            ? stored
+            : systemLight
+              ? "capb-light"
+              : "capb";
+        root.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            theme === "capb-light" ? "#f7f9fc" : "#04060d",
+          );
+        }
+      })();
+    </script>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="overflow-x-hidden">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-100 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-content"
+    >
+      Saltar al contenido
+    </a>
+    <slot />
+
+    <script>
+      import "@/scripts/reveal";
+
+      const cleanUrl = () => {
+        if (!window.location.hash) return;
+        history.replaceState(
+          null,
+          "",
+          window.location.pathname + window.location.search,
+        );
+      };
+
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+
+        const link = target.closest('a[href^="#"]');
+        if (!(link instanceof HTMLAnchorElement)) return;
+
+        const hash = link.getAttribute("href");
+        if (!hash || hash === "#") return;
+
+        const section = document.getElementById(hash.slice(1));
+        if (!section) return;
+
+        event.preventDefault();
+        cleanUrl();
+        section.scrollIntoView({ block: "start" });
+      });
+
+      if (window.location.hash) {
+        cleanUrl();
+      }
+    </script>
+  </body>
+</html>
