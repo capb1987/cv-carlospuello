@@ -4,9 +4,6 @@ dist/
 # generated types
 .astro/
 
-# cloudflare cf build output
-.cloudflare/
-
 # dependencies
 node_modules/
 
