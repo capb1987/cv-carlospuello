@@ -5,6 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { fileURLToPath } from "url";
 
 import react from "@astrojs/react";
+import cloudflare from "@astrojs/cloudflare";
 
 const srcDir = fileURLToPath(new URL("./src", import.meta.url));
 
@@ -20,4 +21,6 @@ export default defineConfig({
   },
 
   integrations: [react()],
+  session: false,
+  adapter: cloudflare({ imageService: "compile" }),
 });

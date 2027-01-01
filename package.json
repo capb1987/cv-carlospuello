@@ -10,9 +10,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "deploy": "cf build && cf deploy --prebuilt",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
     "@astrojs/react": "^7.1.9",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
@@ -27,6 +29,7 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6"
+    "@types/node": "^26.6.6",
+    "cf": "^1.4.0"
   }
 }
